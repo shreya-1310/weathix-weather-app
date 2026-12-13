@@ -65,7 +65,7 @@ body {
     align-items: center;
     overflow: hidden;
     position: relative;
-    cursor: none;
+    cursor: auto;
 }
 
 /* ── Background Canvas ─────────────────────────────────────── */
@@ -418,7 +418,7 @@ button {
     color: #fff;
     border: none;
     border-radius: 14px;
-    cursor: none;
+    cursor: pointer;
     overflow: hidden;
     white-space: nowrap;
     background: linear-gradient(135deg, #6366f1, #4f46e5 60%, #3730a3);

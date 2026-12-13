@@ -20,8 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const sunTrackFill = document.getElementById("sun-track-fill");
   const sunDot = document.getElementById("sun-dot");
 
-  const API_KEY = "bd7ca146c68d442c2dcff9b415c4b2da";
-
   // ── Weather icon mapping ──────────────────────────────────
   const weatherIcons = {
     "clear sky": "☀️",
@@ -103,9 +101,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ── Fetch ─────────────────────────────────────────────────
   async function fetchWeatherData(city) {
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`;
+    const url = `/api/weather?city=${encodeURIComponent(city)}`;
+
     const response = await fetch(url);
-    if (!response.ok) throw new Error("City not found");
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Unable to fetch weather");
+    }
+
     return await response.json();
   }
 
